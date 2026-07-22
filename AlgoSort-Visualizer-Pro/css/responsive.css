@@ -1,0 +1,95 @@
+/* ==========================================================================
+   responsive.css — cross-cutting breakpoint overrides
+   (component-specific breakpoints live in their own files; this file
+   handles page/shell level responsiveness)
+   ========================================================================== */
+
+/* Large desktop is default. Tablet breakpoint: */
+@media (max-width: 1100px) {
+  .page-content {
+    padding: 1.5rem 1.25rem;
+  }
+  .algo-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+}
+
+/* Tablet / small laptop */
+@media (max-width: 900px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile breakpoint — sidebar becomes an off-canvas drawer */
+@media (max-width: 768px) {
+  .app-main {
+    margin-left: 0 !important;
+  }
+
+  .page-content {
+    padding: 1.25rem 1rem 2rem;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .control-panel {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .control-actions {
+    margin-left: 0;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .hero {
+    padding: 1.5rem;
+  }
+
+  .hero-actions .btn {
+    flex: 1;
+  }
+
+  table.data-table th,
+  table.data-table td {
+    padding: 0.6rem 0.7rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-grid,
+  .quick-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .navbar {
+    padding: 0 0.75rem;
+  }
+
+  .navbar-brand .brand-mark {
+    width: 30px;
+    height: 30px;
+  }
+
+  .hero-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Print — useful for exporting reports later */
+@media print {
+  .sidebar,
+  .navbar,
+  .control-panel,
+  .btn {
+    display: none !important;
+  }
+  .app-main {
+    margin-left: 0 !important;
+  }
+}

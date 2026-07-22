@@ -1,0 +1,373 @@
+/* ==========================================================================
+   controls.css — form controls, control panel, range sliders, selects
+   ========================================================================== */
+
+.control-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 140px;
+}
+
+.control-group label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.control-select,
+.control-input {
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.7rem;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  transition: border-color var(--transition-fast);
+}
+
+.control-select:focus,
+.control-input:focus {
+  outline: none;
+  border-color: var(--brand-primary);
+}
+
+/* Range slider */
+.range-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 130px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--brand-primary);
+  border: 2px solid var(--bg-surface);
+  box-shadow: 0 0 0 1px var(--brand-primary);
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--brand-primary);
+  border: 2px solid var(--bg-surface);
+  cursor: pointer;
+}
+
+.range-value {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  min-width: 42px;
+  text-align: right;
+}
+
+/* Control panel action buttons cluster */
+.control-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+/* Toggle switch (used for step mode, sound, etc.) */
+.toggle-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.toggle-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-track {
+  width: 38px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  position: relative;
+  transition: background var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.toggle-track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform var(--transition-fast);
+}
+
+.toggle-switch input:checked + .toggle-track {
+  background: var(--brand-primary);
+}
+.toggle-switch input:checked + .toggle-track::after {
+  transform: translateX(16px);
+}
+
+/* Array size / speed quick chips */
+.chip-group {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.chip {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.chip:hover {
+  border-color: var(--brand-primary);
+  color: var(--text-primary);
+}
+
+.chip.active {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #fff;
+}
+
+/* Playback transport buttons (play/pause/step/reset) */
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.transport .btn-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.transport .btn-icon.primary-action {
+  background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+  color: #fff;
+  border-color: transparent;
+}
+
+/* ==========================================================================
+   Visualization canvas — array bars (Phase 2)
+   ========================================================================== */
+
+.viz-canvas {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 340px;
+  width: 100%;
+  padding: 0 0.25rem;
+}
+
+.viz-bar {
+  flex: 1 1 auto;
+  min-width: 2px;
+  border-radius: 3px 3px 0 0;
+  background: var(--state-default);
+  position: relative;
+  transition: height var(--transition-fast), background-color var(--transition-fast);
+}
+
+.viz-bar.compare { background: var(--state-compare); }
+.viz-bar.swap { background: var(--state-swap); }
+.viz-bar.sorted { background: var(--state-sorted); }
+.viz-bar.pivot { background: var(--state-pivot); }
+.viz-bar.minmax { background: var(--state-minmax); }
+
+.viz-bar-label {
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.6rem;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.viz-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  padding: 0.75rem 0.25rem 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 1.25rem;
+}
+
+.viz-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.viz-legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.viz-legend-swatch.default { background: var(--state-default); }
+.viz-legend-swatch.compare { background: var(--state-compare); }
+.viz-legend-swatch.swap { background: var(--state-swap); }
+.viz-legend-swatch.sorted { background: var(--state-sorted); }
+.viz-legend-swatch.pivot { background: var(--state-pivot); }
+.viz-legend-swatch.minmax { background: var(--state-minmax); }
+
+@keyframes sorted-pulse {
+  0% { filter: brightness(1); transform: scaleY(1); }
+  40% { filter: brightness(1.7); transform: scaleY(1.06); }
+  100% { filter: brightness(1); transform: scaleY(1); }
+}
+
+.viz-bar.sorted-pulse {
+  animation: sorted-pulse 480ms ease;
+  transform-origin: bottom;
+}
+
+@keyframes winner-pop {
+  0% { opacity: 0; transform: scale(0.94) translateY(6px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.winner-banner {
+  animation: winner-pop 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ==========================================================================
+   Race Mode (Phase 6)
+   ========================================================================== */
+
+.race-track-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+}
+
+.race-track-header h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.race-progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  margin: 1rem 0 0.85rem;
+}
+
+.race-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--brand-primary), var(--brand-secondary));
+  transition: width 120ms linear;
+  border-radius: 999px;
+}
+
+.race-track-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  font-size: 0.78rem;
+}
+
+.race-track-stats .rts-item {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.5rem;
+  text-align: center;
+}
+
+.race-track-stats .rts-label {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.15rem;
+}
+
+.race-track-stats .rts-value {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.winner-banner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.winner-banner .winner-trophy {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--brand-accent), var(--state-swap));
+  color: #fff;
+}
+
+.winner-banner .winner-trophy svg {
+  width: 24px;
+  height: 24px;
+}

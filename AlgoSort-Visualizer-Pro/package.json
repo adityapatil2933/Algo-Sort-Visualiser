@@ -1,0 +1,23 @@
+{
+  "name": "algosort-visualizer-pro",
+  "version": "1.0.0",
+  "description": "An interactive sorting algorithm visualizer — Bubble, Selection, Insertion, Merge, Quick, and Heap Sort — with benchmarking, race mode, and theory, built with vanilla HTML5/CSS3/JS (ES6 Modules) and C++ reference implementations.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node tests/algorithms.test.mjs && node tests/history.test.mjs",
+    "serve": "python3 -m http.server 8000"
+  },
+  "keywords": [
+    "sorting-algorithms",
+    "data-structures-and-algorithms",
+    "algorithm-visualization",
+    "bubble-sort",
+    "quick-sort",
+    "merge-sort",
+    "heap-sort",
+    "javascript",
+    "chartjs"
+  ],
+  "license": "MIT"
+}

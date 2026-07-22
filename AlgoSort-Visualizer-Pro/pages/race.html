@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Race Mode — AlgoSort Visualizer Pro</title>
+  <meta name="description" content="Race two sorting algorithms head-to-head on the same array." />
+
+  <script>
+    (function () {
+      try {
+        var stored = JSON.parse(localStorage.getItem("algosort-theme"));
+        var theme = stored === "light" || stored === "dark"
+          ? stored
+          : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="app-shell">
+    <div id="sidebar-mount"></div>
+
+    <div class="app-main">
+      <div id="navbar-mount"></div>
+
+      <main class="page-content" id="main-content">
+        <div class="page-header">
+          <div>
+            <span class="eyebrow"><span class="badge-dot"></span> Head-to-Head</span>
+            <h1>Algorithm Race Mode</h1>
+            <p>Pick two algorithms, sort the exact same array simultaneously, and see who finishes first.</p>
+          </div>
+          <span class="badge badge-warning">NEW</span>
+        </div>
+
+        <section class="control-panel" aria-label="Race controls">
+          <div class="control-group">
+            <label for="race-algo-a">Racer A</label>
+            <select id="race-algo-a" class="control-select" data-race-select-a>
+              <option value="bubble">Bubble Sort</option>
+              <option value="selection">Selection Sort</option>
+              <option value="insertion" selected>Insertion Sort</option>
+              <option value="merge">Merge Sort</option>
+              <option value="quick">Quick Sort</option>
+              <option value="heap">Heap Sort</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="race-algo-b">Racer B</label>
+            <select id="race-algo-b" class="control-select" data-race-select-b>
+              <option value="bubble">Bubble Sort</option>
+              <option value="selection">Selection Sort</option>
+              <option value="insertion">Insertion Sort</option>
+              <option value="merge" selected>Merge Sort</option>
+              <option value="quick">Quick Sort</option>
+              <option value="heap">Heap Sort</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="race-size">Array Size</label>
+            <div class="range-wrap">
+              <input type="range" id="race-size" min="5" max="150" value="50" data-race-size />
+              <span class="range-value" data-race-size-value>50</span>
+            </div>
+          </div>
+          <div class="control-group">
+            <label for="race-speed">Speed</label>
+            <div class="range-wrap">
+              <input type="range" id="race-speed" min="1" max="10" value="5" data-race-speed />
+              <span class="range-value" data-race-speed-value>5x</span>
+            </div>
+          </div>
+          <div class="control-group">
+            <label>Distribution</label>
+            <div class="chip-group" data-race-distribution>
+              <button class="chip active" data-distribution="random">Random</button>
+              <button class="chip" data-distribution="nearly-sorted">Nearly Sorted</button>
+              <button class="chip" data-distribution="reversed">Reversed</button>
+              <button class="chip" data-distribution="few-unique">Few Unique</button>
+            </div>
+          </div>
+          <div class="control-actions">
+            <button class="btn-icon" data-action="race-shuffle" aria-label="New array" title="Generate a new array"></button>
+            <button class="btn-icon" data-action="race-reset" aria-label="Reset race" title="Reset both racers"></button>
+            <button class="btn btn-primary" data-action="start-race">Start Race</button>
+          </div>
+        </section>
+
+        <section style="margin-top:1.25rem; display:grid; grid-template-columns:1fr 1fr; gap:1.25rem;">
+          <div class="card">
+            <div class="race-track-header">
+              <h3 data-race-name-a>Insertion Sort</h3>
+              <span class="badge" data-race-status-a>Ready</span>
+            </div>
+            <div data-race-canvas-a style="height:220px;"></div>
+            <div class="race-progress-track"><div class="race-progress-fill" data-race-progressbar-a></div></div>
+            <div class="race-track-stats">
+              <div class="rts-item"><span class="rts-label">Comparisons</span><span class="rts-value" data-race-comparisons-a>0</span></div>
+              <div class="rts-item"><span class="rts-label">Swaps</span><span class="rts-value" data-race-swaps-a>0</span></div>
+              <div class="rts-item"><span class="rts-label">Progress</span><span class="rts-value" data-race-progress-a>0%</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="race-track-header">
+              <h3 data-race-name-b>Merge Sort</h3>
+              <span class="badge" data-race-status-b>Ready</span>
+            </div>
+            <div data-race-canvas-b style="height:220px;"></div>
+            <div class="race-progress-track"><div class="race-progress-fill" data-race-progressbar-b></div></div>
+            <div class="race-track-stats">
+              <div class="rts-item"><span class="rts-label">Comparisons</span><span class="rts-value" data-race-comparisons-b>0</span></div>
+              <div class="rts-item"><span class="rts-label">Swaps</span><span class="rts-value" data-race-swaps-b>0</span></div>
+              <div class="rts-item"><span class="rts-label">Progress</span><span class="rts-value" data-race-progress-b>0%</span></div>
+            </div>
+          </div>
+        </section>
+
+        <div class="section-heading">
+          <div><h2>Winner Detection</h2><p class="text-muted">Automatically determined once both racers finish.</p></div>
+        </div>
+        <div class="card" data-race-winner-card>
+          <div class="empty-state">
+            <span></span>
+            <h3>No race run yet</h3>
+            <p class="text-muted">Start a race to see live stats and the winner declared here.</p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

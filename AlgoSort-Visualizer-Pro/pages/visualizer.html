@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visualizer — AlgoSort Visualizer Pro</title>
+  <meta name="description" content="Interactive step-by-step sorting algorithm visualizer." />
+
+  <script>
+    (function () {
+      try {
+        var stored = JSON.parse(localStorage.getItem("algosort-theme"));
+        var theme = stored === "light" || stored === "dark"
+          ? stored
+          : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="app-shell">
+    <div id="sidebar-mount"></div>
+
+    <div class="app-main">
+      <div id="navbar-mount"></div>
+
+      <main class="page-content" id="main-content">
+        <div class="page-header">
+          <div>
+            <span class="eyebrow"><span class="badge-dot"></span> Visualizer</span>
+            <h1>Sorting Visualizer</h1>
+            <p>Select an algorithm, generate an array, and watch every comparison and swap in real time.</p>
+          </div>
+          <span class="badge badge-info" id="active-algo-badge">Bubble Sort</span>
+        </div>
+
+        <!-- Control panel: wired up in Phase 2 (Visualization Engine) -->
+        <section class="control-panel" aria-label="Visualizer controls">
+          <div class="control-group">
+            <label for="algo-select">Algorithm</label>
+            <select id="algo-select" class="control-select" data-algo-select>
+              <option value="bubble">Bubble Sort</option>
+              <option value="selection">Selection Sort</option>
+              <option value="insertion">Insertion Sort</option>
+              <option value="merge">Merge Sort</option>
+              <option value="quick">Quick Sort</option>
+              <option value="heap">Heap Sort</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="array-size">Array Size</label>
+            <div class="range-wrap">
+              <input type="range" id="array-size" min="5" max="150" value="40" data-array-size />
+              <span class="range-value" data-array-size-value>40</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="speed">Speed</label>
+            <div class="range-wrap">
+              <input type="range" id="speed" min="1" max="10" value="5" data-speed />
+              <span class="range-value" data-speed-value>5x</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Distribution</label>
+            <div class="chip-group">
+              <button class="chip active" data-distribution="random">Random</button>
+              <button class="chip" data-distribution="nearly-sorted">Nearly Sorted</button>
+              <button class="chip" data-distribution="reversed">Reversed</button>
+              <button class="chip" data-distribution="few-unique">Few Unique</button>
+            </div>
+          </div>
+
+          <div class="control-actions">
+            <button class="btn-icon" data-action="shuffle" aria-label="Shuffle array" title="Generate a new array"></button>
+            <button class="btn-icon" data-action="reset" aria-label="Reset" title="Reset to original array"></button>
+            <div class="transport">
+              <button class="btn-icon" data-action="step" aria-label="Step forward" title="Step forward one operation" disabled></button>
+              <button class="btn-icon primary-action" data-action="play" aria-label="Play" title="Play / pause the sort" disabled></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Visualization canvas -->
+        <section class="card" style="margin-top:1.25rem;" aria-label="Array visualization">
+          <div class="viz-legend">
+            <span class="viz-legend-item"><span class="viz-legend-swatch default"></span>Unsorted</span>
+            <span class="viz-legend-item"><span class="viz-legend-swatch compare"></span>Comparing</span>
+            <span class="viz-legend-item"><span class="viz-legend-swatch swap"></span>Swapping</span>
+            <span class="viz-legend-item"><span class="viz-legend-swatch pivot"></span>Pivot</span>
+            <span class="viz-legend-item"><span class="viz-legend-swatch minmax"></span>Min / Max Candidate</span>
+            <span class="viz-legend-item"><span class="viz-legend-swatch sorted"></span>Sorted</span>
+          </div>
+          <div data-visualizer-canvas></div>
+          <p class="text-muted" style="margin-top:1.75rem; font-size:0.78rem;" data-engine-note>
+            Play, Step, live statistics, and the live insights panel below are all fully functional for every algorithm. Benchmark charts live on the Compare page, and head-to-head racing lives on the Race page.
+          </p>
+        </section>
+
+        <!-- Live statistics -->
+        <div class="section-heading">
+          <div><h2>Live Statistics</h2><p class="text-muted">Updates in real time as the algorithm runs.</p></div>
+        </div>
+        <div class="stats-grid" data-stats-grid>
+          <div class="card stat-card">
+            <span class="stat-icon" data-stat-icon="comparisons"></span>
+            <div><div class="stat-num" data-stat="comparisons">0</div><div class="stat-title">Comparisons</div></div>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-icon" data-stat-icon="swaps"></span>
+            <div><div class="stat-num" data-stat="swaps">0</div><div class="stat-title">Swaps / Writes</div></div>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-icon" data-stat-icon="time"></span>
+            <div><div class="stat-num" data-stat="time">0 ms</div><div class="stat-title">Execution Time</div></div>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-icon" data-stat-icon="recursion"></span>
+            <div><div class="stat-num" data-stat="recursion">Iterative</div><div class="stat-title">Recursion Depth</div></div>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-icon" data-stat-icon="complexity"></span>
+            <div><div class="stat-num" data-stat="complexity">—</div><div class="stat-title">Time Complexity (Avg)</div></div>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-icon" data-stat-icon="memory"></span>
+            <div><div class="stat-num" data-stat="memory">0 B</div><div class="stat-title">Memory Estimate</div></div>
+          </div>
+        </div>
+
+        <!-- Live insights panel (Phase 7) -->
+        <div class="section-heading">
+          <div><h2>Live Insights</h2><p class="text-muted">Plain-language explanation of what's happening right now.</p></div>
+        </div>
+        <div class="card insight-card">
+          <div class="insight-log" data-insight-log>
+            <div class="insight-entry">
+              <span class="insight-step">--</span>
+              <span class="text-secondary">Insights panel will explain each operation live — arriving in Phase 7.</span>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>
